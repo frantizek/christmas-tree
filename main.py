@@ -18,14 +18,76 @@ import random
 # ==============================================================================
 # Tweak these values to change the look of your tree!
 
-# 1. COLORS: Change this list to use a specific palette (e.g., only red and green).
-TREE_COLORS = ["red", "green", "gold", "cyan", "magenta", "orange"]
+# 1. COLORS: Define available palettes.
+
+PALETTES = {
+    "default": ["red", "green", "gold", "cyan", "magenta", "orange"],
+    "christmas": ["red", "green"],
+    "basic": [
+        "red", "green", "blue", "yellow",
+        "orange", "purple", "pink", "brown",
+    ],
+    "neutral": [
+        "black", "white", "gray", "grey",
+        "silver", "snow", "ivory", "beige",
+    ],
+    "blue": [
+        "navy", "navyblue", "skyblue", "lightblue",
+        "steelblue", "royalblue", "dodgerblue", "midnightblue",
+    ],
+    "green": [
+        "limegreen", "forestgreen", "darkgreen", "lightgreen",
+        "seagreen", "springgreen", "olive", "chartreuse",
+    ],
+    "red_pink": [
+        "darkred", "firebrick", "crimson", "salmon",
+        "tomato", "hotpink", "deeppink", "lightpink",
+    ],
+    "purple": [
+        "violet", "magenta", "orchid", "plum",
+        "thistle", "lavender", "mediumpurple",
+    ],
+    "yellow_orange": [
+        "gold", "goldenrod", "khaki", "lightyellow",
+        "coral", "darkorange", "peachpuff",
+    ],
+    "brown": [
+        "tan", "chocolate", "sienna", "peru",
+        "wheat", "burlywood", "saddlebrown",
+    ],
+    "cyan": [
+        "cyan", "turquoise", "aquamarine",
+        "paleturquoise", "darkcyan",
+    ],
+}
+
+PALETTES["all"] = list(dict.fromkeys(
+    color
+    for colors in PALETTES.values()
+    for color in colors
+))
+
+# 2. COLORS: Uncomment one palette to activate it.
+
+# TREE_COLORS = PALETTES["default"]
+# TREE_COLORS = PALETTES["christmas"]
+# TREE_COLORS = PALETTES["basic"]
+# TREE_COLORS = PALETTES["neutral"]
+# TREE_COLORS = PALETTES["blue"]
+# TREE_COLORS = PALETTES["green"]
+# TREE_COLORS = PALETTES["red_pink"]
+# TREE_COLORS = PALETTES["purple"]
+# TREE_COLORS = PALETTES["yellow_orange"]
+# TREE_COLORS = PALETTES["brown"]
+TREE_COLORS = PALETTES["cyan"]
+# TREE_COLORS = PALETTES["all"]
+
 TOPPER_COLOR = "gold"
 TEXT_COLOR_PRIMARY = "gold"
 TEXT_COLOR_SECONDARY = "white"
 BACKGROUND_COLOR = "#071b16"  # Dark forest green
 
-# 2. SIZE & SHAPE:
+# 3. SIZE & SHAPE:
 # - TREE_ROWS: How many rows of stars (default 8).
 # - STAR_SIZE: Size of the small stars (default 18).
 # - SPACING: Distance between stars (default 35).
@@ -34,7 +96,7 @@ STAR_SIZE = 18
 STAR_SPACING = 35
 ROW_HEIGHT = 32
 
-# 3. POSITIONING:
+# 4. POSITIONING:
 # - START_Y: The Y coordinate for the top row of the tree.
 START_Y = 230
 # - TOPPER_Y: The Y coordinate for the big star on top.
@@ -93,7 +155,8 @@ def draw_text(turtle_obj):
     turtle_obj.goto(0, -145)
     turtle_obj.color(TEXT_COLOR_PRIMARY)
     turtle_obj.write(
-        "MERRY CHRISTMAS", 
+        #"MERRY CHRISTMAS", 
+        "HAPPY HOLIDAYS",
         align="center",
         font=("Arial", 24, "bold")
     )
