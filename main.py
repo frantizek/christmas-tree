@@ -208,14 +208,18 @@ def main():
     t.speed(0)          # 0 is the fastest speed (instant drawing)
     t.hideturtle()      # Hide the turtle icon while drawing
 
-    # 3. Draw Elements
-    draw_tree(t)
-    draw_star(t, 0, TOPPER_Y, TOPPER_SIZE, TOPPER_COLOR)  # The big star on top
-    draw_trunk(t)
-    draw_text(t)
+    try:
+        # 3. Draw Elements
+        draw_tree(t)
+        draw_star(t, 0, TOPPER_Y, TOPPER_SIZE, TOPPER_COLOR)  # The big star on top
+        draw_trunk(t)
+        draw_text(t)
 
-    # 4. Keep window open until clicked
-    turtle.done()
+        # 4. Keep window open until clicked
+        turtle.done()
+    except turtle.Terminator:
+        # Exit cleanly if the user closes the window before drawing finishes
+        pass
 
 
 if __name__ == "__main__":
