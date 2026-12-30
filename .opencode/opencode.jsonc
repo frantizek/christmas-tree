@@ -1,0 +1,5 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Project-level OpenCode config for christmas-tree.
+  // Keep this minimal and schema-valid; prefer AGENTS.md for workflow guidance.
+}
